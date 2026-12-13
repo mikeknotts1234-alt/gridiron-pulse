@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -52,6 +54,8 @@
       <div class="status-row">
         <span class="status-dot"></span>
         <span id="dataStatus">DEMO MODE · SAMPLE DATA</span>
+        <button class="small-btn" id="connectDataBtn" type="button">Connect live data</button>
+        <button class="small-btn" id="installAppBtn" type="button" hidden>Install app</button>
         <span class="status-note">Connect a verified data provider for live updates</span>
       </div>
 
@@ -160,5 +164,6 @@
     </section>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>

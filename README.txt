@@ -1,21 +1,31 @@
-# GRIDIRON PULSE
+GRIDIRON PULSE — COLLEGE FOOTBALL ONLY
 
-## Files
-- `index.html` — application structure
-- `styles.css` — responsive dark/navy and gold styling
-- `app.js` — division selector, navigation, demo records, filters, favorites, watchlist, tables and modals
+PACKAGE CONTENTS
+- index.html / styles.css / app.js: responsive college football app
+- manifest.webmanifest / sw.js / icon.svg: installable PWA support
+- supabase/functions/gridiron-data/index.ts: secure data-provider proxy template
 
-## Run locally
-Keep all three files in the same folder and open `index.html` in a browser.
+WHAT IS INCLUDED
+FBS, FCS, NCAA Division II and NCAA Division III division selector; schedule and score views; team directory UI; player watchlist; stats leaders UI; rankings; conference standings; postseason center; favorites; search; mobile layout; install-to-home-screen support.
 
-## Publish with GitHub Pages
-1. Create or open your GitHub repository.
-2. Upload `index.html`, `styles.css`, and `app.js` to the repository root.
-3. Commit the files.
-4. In repository Settings → Pages, select Deploy from a branch, choose `main` and `/ (root)`, then save.
-5. Open the Pages URL GitHub provides.
+IMPORTANT DATA STATUS
+The app continues to label built-in sample records as sample data. Live games can be fetched after you deploy the Supabase Edge Function and configure a CollegeFootballData API key. Live scores do not become available just by uploading these files to GitHub Pages. Provider coverage varies by endpoint and division; the supplied proxy currently supports games and is deliberately limited to those endpoints.
 
-## Data accuracy notice
-This package intentionally uses clearly labeled illustrative/sample records. It does not contain live scores, official rankings, verified current-season player statistics, or a complete school directory. Connect a licensed/verified data provider before using it as a live results product. Do not put private API keys in client-side JavaScript or a public GitHub repository. Use a server-side proxy for protected credentials.
+SET UP LIVE GAMES (BEGINNER STEPS)
+1. Create an account at https://collegefootballdata.com/ and request an API key.
+2. Create a Supabase project at https://supabase.com/.
+3. Install the Supabase CLI on a computer and log in: supabase login
+4. Link your project: supabase link --project-ref YOUR_PROJECT_REF
+5. Set the secret: supabase secrets set CFBD_API_KEY=YOUR_API_KEY
+6. Deploy the function from this package folder: supabase functions deploy gridiron-data --no-verify-jwt
+7. Copy the function URL: https://YOUR_PROJECT_REF.supabase.co/functions/v1/gridiron-data
+8. Open GRIDIRON PULSE in Chrome, tap Connect live data, and paste that function URL. Do not paste the CFBD key into the app.
 
-The `window.GridironPulse.loadProviderData(provider)` adapter is a starting point for integrating a provider function. The provider's response still needs mapping into the app's render data model.
+GITHUB PAGES
+Upload the contents of this folder (not the folder itself) to the repository root. In GitHub: Settings > Pages > Deploy from a branch > main > /(root) > Save. Open the published HTTPS Pages URL.
+
+INSTALL ON ANDROID
+Open the GitHub Pages URL in Chrome. Use the Install app button if offered, or Chrome menu > Add to Home screen / Install app.
+
+LIMITATIONS / NEXT BUILD STEP
+This is an upgraded front-end and secure backend starter, not a fully provisioned production service. No Supabase project, provider account, API key, database, push-notification credentials, or external subscriptions are created by this ZIP. Player stats, rankings, team records, standings, news and bracket feeds still need endpoint-specific mappings and provider coverage checks before being labeled live. Favorites/watchlists are stored locally on the device; cloud sync and push notifications are not yet configured.
