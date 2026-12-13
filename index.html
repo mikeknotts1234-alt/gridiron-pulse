@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1c">
+<meta name="description" content="Gridiron Pulse college football news, player watchlist, stats and standings.">
+<title>GRIDIRON PULSE — College Football Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050811;--app:#0a0f1c;--surface:#131b2e;--hover:#19243d;--raised:#1e293b;--line:rgba(148,163,184,.14);--gold:#f5b700;--goldline:rgba(245,183,0,.42);--ice:#38bdf8;--red:#ef4444;--green:#10b981;--white:#f8fafc;--muted:#94a3b8;--dim:#64748b;--display:'Barlow Condensed',sans-serif;--body:'Inter',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:radial-gradient(circle at 50% 0%,#15223d 0%,var(--bg) 72%);color:var(--white);font-family:var(--body);display:flex;flex-direction:column;align-items:center;padding:14px}
+button,input{font:inherit}button{cursor:pointer}
+.topbar{width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;color:var(--muted);font-size:11px}
+.live{color:#6ee7b7;background:#10b9811f;border:1px solid #10b98155;border-radius:99px;padding:5px 9px;font-weight:700;letter-spacing:.04em}
+.shell{width:100%;max-width:440px;height:min(850px,calc(100dvh - 55px));min-height:570px;background:var(--app);border:2px solid #243049;border-radius:30px;box-shadow:0 28px 70px #000b;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.shell.wide{max-width:940px}
+header{padding:15px 17px 12px;background:linear-gradient(#0f172a,var(--app));border-bottom:1px solid var(--line);flex-shrink:0}
+.headrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:9px}.brandicon{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--gold),#d97706);color:#0a0f1c;display:grid;place-items:center;font:800 16px var(--display)}
+.brandtitle{font:800 24px/1 var(--display);letter-spacing:.04em;color:var(--gold)}.brandsub{font-size:9px;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;margin-top:3px}
+.headactions{display:flex;gap:7px}.iconbtn{width:35px;height:35px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:white}
+.search{position:relative}.search span{position:absolute;left:12px;top:8px;color:var(--dim)}.search input{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:9px 12px 9px 34px;color:white;font-size:12px;outline:none}.search input:focus{border-color:var(--gold)}
+main{flex:1;overflow:auto;padding:14px 15px 22px;scrollbar-width:thin;scrollbar-color:#273552 transparent}
+.view{display:none;animation:fade .18s ease}.view.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
+.sectionrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}.heading{font:800 23px var(--display);letter-spacing:.04em;text-transform:uppercase}.meta{font-size:11px;color:var(--muted)}
+.chips{display:flex;gap:7px;overflow:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{white-space:nowrap;background:var(--surface);border:1px solid var(--line);color:var(--muted);padding:6px 11px;border-radius:99px;font-size:11px;font-weight:700}.chip.active{background:var(--gold);border-color:var(--gold);color:#0a0f1c}
+.hero{background:linear-gradient(145deg,#1b2845,#10182b);border:1px solid var(--goldline);border-radius:15px;padding:15px;margin-bottom:13px;cursor:pointer}.breaking{display:inline-block;background:var(--red);padding:3px 7px;border-radius:5px;font-size:9px;font-weight:800;margin-bottom:8px}.herotitle{font:700 21px/1.15 var(--display);margin-bottom:7px}.summary{font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:10px}.herofoot{display:flex;justify-content:space-between;color:var(--gold);font-size:10px;font-weight:700}
+.list{display:flex;flex-direction:column;gap:9px}.newsitem,.player,.tile{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px}.newsitem{display:flex;gap:11px;cursor:pointer}.tagbox{width:45px;height:45px;flex-shrink:0;border-radius:9px;background:var(--raised);display:grid;place-items:center;color:var(--ice);font:800 13px var(--display)}.newstitle{font-size:12px;line-height:1.4;font-weight:700;margin-bottom:5px}.newsmeta{font-size:10px;color:var(--dim)}.gold{color:var(--gold)}
+.primary{background:var(--gold);color:#0a0f1c;border:0;border-radius:9px;padding:7px 11px;font-size:11px;font-weight:800}
+.players{display:flex;flex-direction:column;gap:10px}.player{padding:13px}.playertop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.playerid{display:flex;gap:10px;align-items:center;min-width:0}.avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;font:800 15px var(--display);border:2px solid #ffffff33;flex-shrink:0}.pname{font-size:13px;font-weight:800}.psub{font-size:10px;color:var(--muted);margin-top:2px}.award{display:inline-block;margin-top:4px;padding:2px 6px;background:#f5b70020;border:1px solid var(--goldline);color:var(--gold);font-size:9px;border-radius:4px}
+.unwatch{background:none;border:1px solid var(--goldline);color:var(--gold);border-radius:7px;padding:5px 7px;font-size:9px;font-weight:800;white-space:nowrap}
+.statline{background:#0a0f1ca8;border:1px solid var(--line);border-radius:9px;padding:8px;font-size:11px;margin-bottom:8px}.statline b{color:var(--ice)}.next{font-size:10px;color:var(--muted);margin-bottom:9px}.playerbottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:8px;font-size:10px;color:var(--muted)}
+.switch{accent-color:var(--gold);width:17px;height:17px;vertical-align:middle;margin-left:5px}
+.tabs{display:flex;gap:14px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:11px}.tab{border:0;background:none;color:var(--muted);padding:8px 2px;font-size:11px;font-weight:700;white-space:nowrap}.tab.active{color:var(--gold);border-bottom:2px solid var(--gold)}
+.tablewrap{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:13px}table{border-collapse:collapse;width:100%;font-size:10px;white-space:nowrap}th{background:#0a0f1c99;color:var(--dim);font-size:9px;letter-spacing:.04em;text-transform:uppercase}th,td{padding:9px 7px;text-align:right;border-bottom:1px solid #94a3b811}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}td{font-variant-numeric:tabular-nums}tbody tr:last-child td{border-bottom:0}.rank{color:var(--muted);font-family:var(--display)}.stat{color:var(--ice);font-weight:800}.star{border:0;background:none;color:var(--gold);font-size:15px}
+.tiles{display:flex;flex-direction:column;gap:8px}.tile{display:flex;align-items:center;justify-content:space-between;cursor:pointer}.tileleft{display:flex;align-items:center;gap:10px}.tileicon{width:33px;height:33px;border-radius:8px;background:#f5b70020;display:grid;place-items:center}.tiletitle{font-size:12px;font-weight:700}.tilesub{font-size:10px;color:var(--muted);margin-top:3px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:2px}.seg button{background:none;border:0;color:var(--muted);padding:5px 9px;border-radius:6px;font-size:10px}.seg button.active{background:var(--raised);color:var(--gold)}
+.badge{font-size:9px;padding:3px 5px;border-radius:4px;background:#f5b70020;color:var(--gold);border:1px solid var(--goldline)}.bowl{font-size:9px;padding:3px 5px;border-radius:4px;background:#38bdf820;color:var(--ice)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:#0d1424;border-top:1px solid var(--line);padding:8px 5px max(10px,env(safe-area-inset-bottom));flex-shrink:0}.navbtn{background:none;border:0;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:700}.navbtn .ico{font-size:19px}.navbtn.active{color:var(--gold)}
+.backdrop{position:absolute;inset:0;background:#050811d9;backdrop-filter:blur(5px);display:none;align-items:flex-end;z-index:10;padding:10px}.backdrop.open{display:flex}.sheet{width:100%;max-height:84%;overflow:auto;background:#11192c;border:1px solid var(--goldline);border-radius:18px;padding:15px;animation:up .2s ease}@keyframes up{from{transform:translateY(15px);opacity:.4}to{transform:none;opacity:1}}
+.modalhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:12px}.modtitle{font:800 20px var(--display);color:var(--gold);text-transform:uppercase}.close{background:var(--surface);border:1px solid var(--line);color:white;width:29px;height:29px;border-radius:7px}
+.modaltext{font-size:12px;color:var(--muted);line-height:1.6}.modalrow{padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:9px;margin:7px 0;font-size:11px;line-height:1.5}
+.empty{text-align:center;padding:25px 12px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:12px}
+.toast{position:absolute;bottom:75px;left:50%;transform:translate(-50%,12px);opacity:0;background:var(--raised);border:1px solid var(--gold);border-radius:99px;padding:8px 13px;font-size:11px;z-index:20;transition:.2s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+.disclaimer{font-size:9px;color:var(--dim);line-height:1.45;margin-top:12px}
+@media(max-width:500px){body{padding:0}.topbar{display:none}.shell,.shell.wide{height:100dvh;max-height:100dvh;min-height:0;max-width:100%;border:0;border-radius:0}}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="live">● GRIDIRON PULSE • 2026 SEASON HUB</span><button class="primary" id="widthBtn">Expand Desktop View</button></div>
+<div class="shell" id="shell">
+<header>
+ <div class="headrow">
+  <div class="brand"><div class="brandicon">GP</div><div><div class="brandtitle">GRIDIRON PULSE</div><div class="brandsub">FBS Stats • Watchlist • CFP Hub</div></div></div>
+  <div class="headactions"><button class="iconbtn" id="bracketBtn" aria-label="Playoff bracket">🏆</button><button class="iconbtn" id="alertsBtn" aria-label="Alerts">🔔</button></div>
+ </div>
+ <div class="search"><span>⌕</span><input id="search" type="search" placeholder="Search players, teams, conferences or news…"></div>
+</header>
+<main>
+<section class="view active" id="newsView">
+ <div class="sectionrow"><h2 class="heading">Top CFB News</h2><span class="meta">Postseason hub</span></div>
+ <div class="chips" id="newsFilters">
+  <button class="chip active" data-filter="All">All Headlines</button><button class="chip" data-filter="CFP Playoff">CFP Playoff</button><button class="chip" data-filter="Heisman">Heisman</button><button class="chip" data-filter="SEC">SEC</button><button class="chip" data-filter="Big Ten">Big Ten</button><button class="chip" data-filter="ACC">ACC</button><button class="chip" data-filter="Big 12">Big 12</button>
+ </div>
+ <article class="hero" id="hero"><span class="breaking">FEATURED • PLAYOFF HUB</span><h3 class="herotitle">Your College Football Command Center</h3><p class="summary">Follow the stories, players, statistical leaders and conference races that matter. Open the CFP hub for the sample bracket information.</p><div class="herofoot"><span>Open playoff hub →</span><span>GRIDIRON PULSE</span></div></article>
+ <div class="list" id="newsList"></div>
+ <p class="disclaimer">Data note: The season figures and story examples in this build are sample content based on the code you supplied. They are not verified live scores, official standings or an official CFP bracket.</p>
+</section>
+<section class="view" id="watchView">
+ <div class="sectionrow"><div><h2 class="heading">My Watchlist</h2><div class="meta" id="watchCount">Tracked: 4 Players</div></div><button class="primary" id="addPlayer">+ Track Player</button></div>
+ <div class="chips" id="watchFilters"><button class="chip active" data-pos="All">All</button><button class="chip" data-pos="Heisman">Heisman</button><button class="chip" data-pos="QB">Quarterbacks</button><button class="chip" data-pos="RB">Running Backs</button><button class="chip" data-pos="WR">Wide Receivers</button></div>
+ <div class="players" id="players"></div>
+</section>
+<section class="view" id="statsView">
+ <div class="sectionrow"><h2 class="heading">Stats &amp; Leaders</h2><span class="meta">Sample FBS data</span></div>
+ <div class="tabs" id="statTabs"><button class="tab active" data-cat="passing">Passing</button><button class="tab" data-cat="rushing">Rushing</button><button class="tab" data-cat="receiving">Receiving</button><button class="tab" data-cat="defense">Defense</button><button class="tab" data-cat="team">Team Offense</button></div>
+ <div class="tablewrap"><table><thead id="statsHead"></thead><tbody id="statsBody"></tbody></table></div>
+ <div class="tiles"><div class="tile" id="heismanTile"><div class="tileleft"><div class="tileicon">🏅</div><div><div class="tiletitle">Heisman Trophy Voting</div><div class="tilesub">Sample finalist table</div></div></div><b class="gold">›</b></div><div class="tile" id="cfpTile"><div class="tileleft"><div class="tileicon">🏈</div><div><div class="tiletitle">12-Team CFP Bracket</div><div class="tilesub">Sample first-round matchups</div></div></div><b class="gold">›</b></div></div>
+</section>
+<section class="view" id="standingsView">
+ <div class="sectionrow"><h2 class="heading">Conference Standings</h2><span class="meta">Sample records</span></div>
+ <div class="chips" id="confTabs"><button class="chip active" data-conf="SEC">SEC</button><button class="chip" data-conf="Big Ten">Big Ten</button><button class="chip" data-conf="ACC">ACC</button><button class="chip" data-conf="Big 12">Big 12</button><button class="chip" data-conf="Pac-12 / G6">Pac-12 / G6</button></div>
+ <div class="toolbar"><span class="meta" id="champNote"></span><div class="seg" id="sortTabs"><button class="active" data-sort="conf">Conf</button><button data-sort="overall">Overall</button></div></div>
+ <div class="tablewrap"><table><thead><tr><th>#</th><th>Team</th><th>Conf</th><th>Ovr</th><th>Streak</th><th>Postseason</th></tr></thead><tbody id="standingsBody"></tbody></table></div>
+</section>
+</main>
+<nav>
+ <button class="navbtn active" data-view="news"><span class="ico">▤</span><span>News</span></button><button class="navbtn" data-view="watch"><span class="ico">☆</span><span>Watchlist</span></button><button class="navbtn" data-view="stats"><span class="ico">▥</span><span>Stats</span></button><button class="navbtn" data-view="standings"><span class="ico">♜</span><span>Standings</span></button>
+</nav>
+<div class="backdrop" id="backdrop"><div class="sheet"><div class="modalhead"><h3 class="modtitle" id="modalTitle">Details</h3><button class="close" id="closeModal">✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+const NEWS=[
+{id:'n1',tag:'Heisman',short:'HEIS',conf:'Big Ten',time:'Sample story',title:'Ohio State WR Jeremiah Smith headlines the sample Heisman coverage',body:'This sample story uses the figures supplied in the original HTML. Confirm season statistics and award results with an authoritative source before relying on them.'},
+{id:'n2',tag:'CFP Playoff',short:'CFP',conf:'Big 12',time:'Sample story',title:'The 12-team College Football Playoff takes center stage',body:'Use this section to follow playoff selections, first-round matchups, kickoff times and bowl implications. The bracket content in this demo is illustrative, not an official bracket.'},
+{id:'n3',tag:'ACC',short:'ACC',conf:'ACC',time:'Sample story',title:'Wake Forest and the ACC race feature in the postseason conversation',body:'Conference stories can be filtered by league. The supplied sample roster and records have not been independently verified.'},
+{id:'n4',tag:'SEC',short:'SEC',conf:'SEC',time:'Sample story',title:'Georgia leads the sample SEC postseason storyline',body:'This is placeholder editorial content. Replace it with a verified news feed or an approved sports data API to publish current reporting.'},
+{id:'n5',tag:'CFP Playoff',short:'G6',conf:'CFP Playoff',time:'Sample story',title:'Group of Six access keeps the playoff field competitive',body:'The app layout is ready for real CFP news and bracket data. Live content requires a data provider or a maintained feed.'}
+];
+const PLAYERS=[
+{id:'jsmith',name:'Jeremiah Smith',number:'#4',pos:'WR',team:'Ohio State Buckeyes',color:'#bb0000',badge:'Heisman sample finalist',heisman:true,stats:'94 Rec • 1,572 Yds • 20 TD • 16.7 Avg',next:'Season status: verify current availability',trend:[118,142,95,168,134,155,181],log:['11 Rec, 181 Yds, 2 TD','9 Rec, 155 Yds, 2 TD','8 Rec, 134 Yds, 1 TD']},
+{id:'ddampier',name:'Devon Dampier',number:'#4',pos:'QB',team:'Utah Utes',color:'#cc0000',badge:'Heisman sample finalist',heisman:true,stats:'3,329 Pass Yds • 33 TD • 9 INT',next:'Next game: verify schedule',trend:[265,310,290,342,278,315,338],log:['24/33, 338 Yds, 3 TD','21/30, 315 Yds, 3 TD','19/27, 278 Yds, 2 TD']},
+{id:'dmensah',name:'Darian Mensah',number:'#10',pos:'QB',team:'Miami Hurricanes',color:'#005030',badge:'Passing leader sample',heisman:true,stats:'3,970 Pass Yds • 36 TD • 4 INT',next:'Next game: verify schedule',trend:[312,348,360,298,385,340,352],log:['28/36, 352 Yds, 3 TD','26/31, 340 Yds, 4 TD','29/37, 385 Yds, 3 TD']},
+{id:'glopez',name:'Gio Lopez',number:'#7',pos:'QB',team:'Wake Forest Demon Deacons',color:'#9e7e38',badge:'ACC sample finalist',heisman:true,stats:'3,123 Pass Yds • 25 TD • 2 INT',next:'Next game: verify schedule',trend:[240,258,275,262,294,281,305],log:['22/31, 305 Yds, 2 TD','20/28, 281 Yds, 3 TD','23/34, 294 Yds, 2 TD']},
+{id:'gstockton',name:'Gunner Stockton',number:'#14',pos:'QB',team:'Georgia Bulldogs',color:'#ba0c2f',badge:'SEC sample leader',heisman:false,stats:'2,878 Pass Yds • 27 TD • 4 INT',next:'Next game: verify schedule',trend:[215,244,238,260,251,272,268],log:['23/30, 268 Yds, 2 TD','21/27, 272 Yds, 3 TD','22/29, 251 Yds, 2 TD']},
+{id:'aflora',name:'Aiden Flora',number:'#22',pos:'RB',team:'Iowa State Cyclones',color:'#c8102e',badge:'Rushing sample leader',heisman:false,stats:'1,714 Rush Yds • 17 TD • 7.5 YPC',next:'Next game: verify schedule',trend:[124,148,132,176,152,164,189],log:['22 Car, 189 Yds, 2 TD','20 Car, 164 Yds, 1 TD','19 Car, 152 Yds, 2 TD']},
+{id:'nsheppard',name:'Nate Sheppard',number:'#5',pos:'RB',team:'Duke Blue Devils',color:'#003087',badge:'Rushing sample leader',heisman:false,stats:'1,508 Rush Yds • 21 TD • 6.1 YPC',next:'Next game: verify schedule',trend:[110,135,118,142,129,151,144],log:['23 Car, 144 Yds, 2 TD','25 Car, 151 Yds, 3 TD','21 Car, 129 Yds, 1 TD']}
+];
+const STATS={
+passing:{cols:[['yds','YDS'],['td','TD'],['int','INT'],['comp','CMP%']],rows:[['Darian Mensah','MIA • QB',3970,36,4,76.1],['Drew Mestemaker','OKST • QB',3926,34,11,65.7],['Noah Fifita','ARIZ • QB',3705,29,6,71.5],['Devon Dampier','UTAH • QB',3329,33,9,66.2],['Gio Lopez','WAKE • QB',3123,25,2,66.5]]},
+rushing:{cols:[['yds','YDS'],['td','TD'],['ypc','YPC']],rows:[['Aiden Flora','ISU • RB',1714,17,7.5],['Nate Sheppard','DUKE • RB',1508,21,6.1],['DeSean Bishop','TENN • RB',1215,13,4.9],['Bo Jackson','OSU • RB',1021,12,5.2],['Wayshawn Parker','UTAH • RB',802,9,5.6]]},
+receiving:{cols:[['yds','YDS'],['rec','REC'],['td','TD']],rows:[['Jeremiah Smith','OSU • WR',1572,94,20],['Jesse Legree','ORST • WR',1541,88,16],['Carlos Hernandez','WAKE • WR',1347,86,9],['Charlie Becker','IND • WR',1293,67,14],['Malachi Toney','MIA • WR',1179,89,13]]},
+defense:{cols:[['tkl','TKL'],['tfl','TFL'],['sacks','SCK']],rows:[['Ty Bryant','UK • DB',86,4.5,1],['Arion Carter','TENN • LB',76,11,5],['Amare Campbell','TENN • LB',73,12,6],['Rabbit Evans','UTAH • S',68,3,.5],['Dejuan Lane','TENN • DB',56,2.5,0]]},
+team:{cols:[['ppg','PPG'],['ypg','YPG'],['record','REC']],rows:[['Utah Utes','Big 12 • Team',41.8,489.2,'13-0'],['Miami Hurricanes','ACC • Team',40.4,496.5,'11-2'],['Georgia Bulldogs','SEC • Team',38.9,462.1,'12-1'],['Notre Dame','Independent • Team',37.6,451,'11-1'],['Texas Longhorns','SEC • Team',36.5,448.4,'10-3']]}
+};
+const STANDINGS={
+'SEC':{note:'Sample champion: Georgia',teams:[['Georgia',8,1,12,1,'W8','CFP #1 BYE',1],['Texas',7,2,10,3,'L1','CFP #5 HOST',1],['Tennessee',7,2,10,2,'W4','CFP #6 HOST',1],['Alabama',6,3,9,3,'W1','ReliaQuest',0],['Oklahoma',5,4,8,4,'W2','Citrus Bowl',0],['Ole Miss',5,4,8,4,'L1','Las Vegas Bowl',0]]},
+'Big Ten':{note:'Sample playoff qualifiers: Indiana and Iowa',teams:[['Indiana',8,1,11,2,'W2','CFP #9 SEED',1],['Iowa',7,2,10,2,'W3','CFP #11 SEED',1],['UCLA',7,2,10,3,'L1','Sun Bowl',0],['USC',6,3,9,3,'W2','Las Vegas Bowl',0],['Ohio State',6,3,8,4,'L1','Bowl status TBC',0],['Oregon',5,4,8,4,'W1','Alamo Bowl',0]]},
+'ACC':{note:'Sample champion: Wake Forest',teams:[['Wake Forest',8,1,12,1,'W9','CFP #4 BYE',1],['Miami (FL)',7,1,11,2,'L1','CFP #7 HOST',1],['Duke',6,2,8,4,'W1','Holiday Bowl',0],['SMU',5,3,8,4,'W2','Sun Bowl',0],['Louisville',5,3,8,4,'L1','Gator Bowl',0]]},
+'Big 12':{note:'Sample champion: Utah',teams:[['Utah',9,0,13,0,'W13','CFP #2 BYE',1],['BYU',7,2,10,2,'W2','CFP #8 HOST',1],['Texas Tech',7,2,11,2,'L1','CFP #10 SEED',1],['Houston',6,3,9,3,'W2','Alamo Bowl',0],['Arizona',6,3,8,4,'W1','Holiday Bowl',0]]},
+'Pac-12 / G6':{note:'Sample G6 qualifier: Boise State',teams:[['Boise State',6,1,11,2,'W6','CFP #12 SEED',1],['Oregon State',5,2,8,4,'W2','LA Bowl',0],['Tulane',7,1,9,3,'W3','New Mexico Bowl',0],['UNLV',6,2,9,3,'L1','Hawaii Bowl',0]]}
+};
+const DEFAULT_WATCH=['jsmith','ddampier','dmensah','glopez'];
+let watch={};try{watch=JSON.parse(localStorage.getItem('gp_watch_v1')||'{}')}catch(e){}
+if(!Object.keys(watch).length)DEFAULT_WATCH.forEach(id=>watch[id]=true);
+let state={view:'news',query:'',newsFilter:'All',pos:'All',cat:'passing',conf:'SEC',sort:'conf'};
+const $=id=>document.getElementById(id);
+function persist(){try{localStorage.setItem('gp_watch_v1',JSON.stringify(watch))}catch(e){}}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function modal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('backdrop').classList.add('open')}
+function closeModal(){$('backdrop').classList.remove('open')}
+function switchView(v){state.view=v;document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(v+'View').classList.add('active');document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('main')}
+function renderNews(){let q=state.query.toLowerCase();let arr=NEWS.filter(n=>(state.newsFilter==='All'||n.tag===state.newsFilter||n.conf===state.newsFilter)&&(!q||(n.title+' '+n.body).toLowerCase().includes(q)));$('newsList').innerHTML=arr.length?arr.map(n=>`<article class="newsitem" data-news="${n.id}"><div class="tagbox">${n.short}</div><div><div class="newstitle">${n.title}</div><div class="newsmeta"><b class="gold">${n.tag}</b> • ${n.time}</div></div></article>`).join(''):'<div class="empty">No headlines match your search or filter.</div>'}
+function spark(a){let min=Math.min(...a),max=Math.max(...a),pts=a.map((v,i)=>`${i*14},${22-(v-min)/(max-min||1)*18}`).join(' ');return `<svg width="84" height="25" viewBox="0 0 84 25"><polyline points="${pts}" fill="none" stroke="#f5b700" stroke-width="2" stroke-linecap="round"/><circle cx="${(a.length-1)*14}" cy="${22-(a[a.length-1]-min)/(max-min||1)*18}" r="2.5" fill="#38bdf8"/></svg>`}
+function renderPlayers(){let q=state.query.toLowerCase(),ids=Object.keys(watch).filter(id=>watch[id]);let arr=PLAYERS.filter(p=>ids.includes(p.id)&&(state.pos==='All'||(state.pos==='Heisman'&&p.heisman)||p.pos===state.pos)&&(!q||(p.name+' '+p.team).toLowerCase().includes(q)));$('watchCount').textContent=`Tracked: ${ids.length} Player${ids.length===1?'':'s'}`;document.querySelector('[data-view="watch"]').innerHTML=`<span class="ico">☆</span><span>Watchlist</span>${ids.length?`<small>${ids.length}</small>`:''}`;$('players').innerHTML=arr.length?arr.map(p=>`<article class="player"><div class="playertop"><div class="playerid"><div class="avatar" style="background:${p.color}">${p.number}</div><div><div class="pname">${p.name}</div><div class="psub">${p.pos} • ${p.team}</div><span class="award">${p.badge}</span></div></div><button class="unwatch" data-remove="${p.id}">★ WATCHING</button></div><div class="statline"><b>2026:</b> ${p.stats}</div><div class="next">📅 ${p.next}</div><div class="playerbottom"><label>Live Alerts <input class="switch" type="checkbox" data-alert="${p.id}" ${watch[p.id]?'checked':''}></label><div>${spark(p.trend)}<div style="font-size:9px;text-align:right">Sample trend • last 7</div></div></div><button class="chip" style="margin-top:9px" data-detail="${p.id}">Player game log &amp; details</button></article>`).join(''):'<div class="empty">No tracked players match this filter. Use + Track Player to add one.</div>'}
+function renderStats(){let obj=STATS[state.cat],q=state.query.toLowerCase();$('statsHead').innerHTML=`<tr><th>#</th><th>${state.cat==='team'?'Team':'Player'}</th>${obj.cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr>`;let rows=obj.rows.filter(r=>(r[0]+' '+r[1]).toLowerCase().includes(q));$('statsBody').innerHTML=rows.map((r,i)=>{let p=PLAYERS.find(x=>x.name===r[0]);return `<tr><td class="rank">${i+1}</td><td><b>${r[0]}</b><div style="font-size:9px;color:var(--dim)">${r[1]}</div></td>${r.slice(2).map((v,j)=>`<td class="${j===0?'stat':''}">${v}</td>`).join('')}<td>${p?`<button class="star" data-quick="${p.id}">${watch[p.id]?'★':'☆'}</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="6">No matching results</td></tr>'}
+function renderStandings(){let obj=STANDINGS[state.conf],q=state.query.toLowerCase();$('champNote').textContent=obj.note;let rows=obj.teams.filter(t=>t[0].toLowerCase().includes(q)).sort((a,b)=>state.sort==='conf'?(b[1]-a[1]||a[2]-b[2]||b[3]-a[3]):(b[3]-a[3]||a[4]-b[4]));$('standingsBody').innerHTML=rows.map((t,i)=>`<tr><td class="rank">${i+1}</td><td><b>${t[0]}</b></td><td class="stat">${t[1]}-${t[2]}</td><td>${t[3]}-${t[4]}</td><td style="color:${t[5][0]==='W'?'var(--green)':'#fca5a5'}">${t[5]}</td><td><span class="${t[7]?'badge':'bowl'}">${t[6]}</span></td></tr>`).join('')||'<tr><td colspan="6">No matching teams</td></tr>'}
+function render(){renderNews();renderPlayers();renderStats();renderStandings()}
+function cfpModal(){modal('2026–27 CFP Bracket — Sample',`<p class="modaltext">Illustrative bracket details copied from the supplied prototype. These matchups, seeds, dates and kickoff times are not verified official information.</p><div class="modalrow"><b class="gold">FIRST-ROUND BYES</b><br>#1 Georgia • #2 Utah • #3 Notre Dame • #4 Wake Forest</div><div class="modalrow"><b>Friday, Dec. 18</b><br>#9 Indiana at #8 BYU — sample listing</div><div class="modalrow"><b>Saturday, Dec. 19</b><br>#11 Iowa at #6 Tennessee<br>#12 Boise State at #5 Texas<br>#10 Texas Tech at #7 Miami</div>`)}
+function heismanModal(){modal('Heisman Voting — Sample Data',`<p class="modaltext">Voting figures below are from the supplied prototype and have not been verified.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Finalist</th><th>1st</th><th>2nd</th><th>3rd</th><th>Pts</th></tr></thead><tbody><tr><td>1</td><td>Jeremiah Smith</td><td>618</td><td>208</td><td>71</td><td class="stat">2,341</td></tr><tr><td>2</td><td>Devon Dampier</td><td>253</td><td>499</td><td>87</td><td class="stat">1,844</td></tr><tr><td>3</td><td>Gio Lopez</td><td>23</td><td>90</td><td>374</td><td class="stat">623</td></tr><tr><td>4</td><td>Darian Mensah</td><td>10</td><td>52</td><td>152</td><td class="stat">286</td></tr></tbody></table></div>`)}
+function addModal(){modal('Track Players',`<p class="modaltext">Select players to add to your personal watchlist. Your choices are saved on this device.</p>${PLAYERS.map(p=>`<div class="modalrow" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>${p.name}</b> <span style="color:var(--dim)">(${p.pos})</span><div class="psub">${p.team}</div></div><button class="primary" data-modal-watch="${p.id}">${watch[p.id]?'✓ Watching':'+ Track'}</button></div>`).join('')}`)}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+$('widthBtn').addEventListener('click',()=>{$('shell').classList.toggle('wide');$('widthBtn').textContent=$('shell').classList.contains('wide')?'Mobile Frame View':'Expand Desktop View'});
+$('search').addEventListener('input',e=>{state.query=e.target.value.trim();render()});
+$('newsFilters').addEventListener('click',e=>{let b=e.target.closest('[data-filter]');if(!b)return;state.newsFilter=b.dataset.filter;document.querySelectorAll('#newsFilters .chip').forEach(x=>x.classList.toggle('active',x===b));renderNews()});
+$('watchFilters').addEventListener('click',e=>{let b=e.target.closest('[data-pos]');if(!b)return;state.pos=b.dataset.pos;document.querySelectorAll('#watchFilters .chip').forEach(x=>x.classList.toggle('active',x===b));renderPlayers()});
+$('statTabs').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b)return;state.cat=b.dataset.cat;document.querySelectorAll('#statTabs .tab').forEach(x=>x.classList.toggle('active',x===b));renderStats()});
+$('confTabs').addEventListener('click',e=>{let b=e.target.closest('[data-conf]');if(!b)return;state.conf=b.dataset.conf;document.querySelectorAll('#confTabs .chip').forEach(x=>x.classList.toggle('active',x===b));renderStandings()});
+$('sortTabs').addEventListener('click',e=>{let b=e.target.closest('[data-sort]');if(!b)return;state.sort=b.dataset.sort;document.querySelectorAll('#sortTabs button').forEach(x=>x.classList.toggle('active',x===b));renderStandings()});
+$('hero').addEventListener('click',cfpModal);$('bracketBtn').addEventListener('click',cfpModal);$('cfpTile').addEventListener('click',cfpModal);$('heismanTile').addEventListener('click',heismanModal);$('addPlayer').addEventListener('click',addModal);
+$('alertsBtn').addEventListener('click',()=>modal('Alert Center',`<p class="modaltext">Player alerts are stored as watchlist preferences in this demo. They do not currently connect to live push notifications or real-time sports feeds.</p><div class="modalrow">★ Add players to your watchlist and enable their alert toggle.</div><div class="modalrow">🏈 Live scores and game alerts require a connected sports data service.</div>`));
+$('closeModal').addEventListener('click',closeModal);$('backdrop').addEventListener('click',e=>{if(e.target===$('backdrop'))closeModal()});
+$('newsList').addEventListener('click',e=>{let card=e.target.closest('[data-news]');if(!card)return;let n=NEWS.find(x=>x.id===card.dataset.news);modal(n.tag+' Report',`<h3 style="font-size:14px;margin-bottom:8px">${n.title}</h3><p class="gold" style="font-size:10px;margin-bottom:8px">${n.conf} • ${n.time}</p><p class="modaltext">${n.body}</p>`)});
+$('players').addEventListener('click',e=>{let rm=e.target.closest('[data-remove]'),detail=e.target.closest('[data-detail]');if(rm){delete watch[rm.dataset.remove];persist();renderPlayers();toast('Player removed from watchlist');return}if(detail){let p=PLAYERS.find(x=>x.id===detail.dataset.detail);modal(p.name+' • Player Details',`<div class="modalrow"><b>${p.team}</b><br>${p.pos} • ${p.number}<br>${p.stats}</div><h4 class="gold" style="margin:10px 0 6px">Recent game log (sample)</h4>${p.log.map((x,i)=>`<div class="modalrow">Game ${i+1}: ${x}</div>`).join('')}<p class="disclaimer">Sample figures are not verified live statistics.</p>`)}});
+$('players').addEventListener('change',e=>{let id=e.target.dataset.alert;if(!id)return;if(!e.target.checked){delete watch[id]}else watch[id]=true;persist();renderPlayers();toast('Watchlist preference saved')});
+$('statsBody').addEventListener('click',e=>{let b=e.target.closest('[data-quick]');if(!b)return;let id=b.dataset.quick;if(watch[id])delete watch[id];else watch[id]=true;persist();render();toast(watch[id]?'Player added':'Player removed')});
+$('modalBody').addEventListener('click',e=>{let b=e.target.closest('[data-modal-watch]');if(!b)return;let id=b.dataset.modalWatch;if(watch[id])delete watch[id];else watch[id]=true;persist();addModal();renderPlayers();toast(watch[id]?'Player added to watchlist':'Player removed')});
+render();
+</script>
+</body>
+</html>
